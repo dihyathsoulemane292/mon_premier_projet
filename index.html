@@ -1,0 +1,742 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Glaciella — Crèmes Glacées Artisanales</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400;1,700&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+    :root {
+      --cream:    #FFF8F0;
+      --warm:     #FFE5C2;
+      --peach:    #FF7A5C;
+      --coral:    #E84545;
+      --berry:    #7B2D8B;
+      --mint:     #00C9A7;
+      --choc:     #3D1C02;
+      --gold:     #F5A623;
+      --text:     #1A0A00;
+      --muted:    #7A5C4A;
+    }
+ 
+    html { scroll-behavior: smooth; }
+ 
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--cream);
+      color: var(--text);
+      overflow-x: hidden;
+    }
+ 
+    /* ---- NAV ---- */
+    nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 1.2rem 5vw;
+      background: rgba(255,248,240,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(255,122,92,0.12);
+      transition: background 0.3s;
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--peach);
+      letter-spacing: -0.5px;
+    }
+    .nav-logo span { color: var(--berry); font-style: italic; }
+    nav ul { display: flex; gap: 2rem; list-style: none; }
+    nav ul a {
+      text-decoration: none;
+      font-size: 0.9rem;
+      font-weight: 500;
+      color: var(--muted);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--peach); }
+    .nav-cta {
+      background: var(--peach);
+      color: #fff !important;
+      padding: 0.55rem 1.4rem;
+      border-radius: 50px;
+      transition: background 0.2s, transform 0.15s !important;
+    }
+    .nav-cta:hover { background: var(--coral) !important; transform: scale(1.04); }
+    .nav-burger { display: none; cursor: pointer; font-size: 1.5rem; }
+ 
+    /* ---- HERO ---- */
+    .hero {
+      min-height: 100vh;
+      display: flex; align-items: center;
+      padding: 7rem 5vw 5rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero-bg {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 70% at 80% 50%, #FFE5C2 0%, transparent 65%),
+                  radial-gradient(ellipse 40% 55% at 15% 80%, #FFD6E7 0%, transparent 60%);
+      z-index: 0;
+    }
+    .hero-content {
+      position: relative; z-index: 2;
+      max-width: 580px;
+      animation: fadeUp 0.9s ease both;
+    }
+    .hero-tag {
+      display: inline-block;
+      background: var(--warm);
+      color: var(--peach);
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.4rem 1rem;
+      border-radius: 50px;
+      margin-bottom: 1.5rem;
+    }
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2.8rem, 6vw, 5rem);
+      line-height: 1.08;
+      font-weight: 900;
+      color: var(--choc);
+      margin-bottom: 1.4rem;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--peach);
+    }
+    .hero p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      line-height: 1.75;
+      margin-bottom: 2.2rem;
+      max-width: 450px;
+    }
+    .hero-btns { display: flex; gap: 1rem; flex-wrap: wrap; }
+    .btn-primary {
+      display: inline-block;
+      background: var(--peach);
+      color: #fff;
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 0.85rem 2rem;
+      border-radius: 50px;
+      text-decoration: none;
+      transition: background 0.2s, transform 0.15s;
+      box-shadow: 0 8px 24px rgba(255,122,92,0.35);
+    }
+    .btn-primary:hover { background: var(--coral); transform: translateY(-2px); }
+    .btn-secondary {
+      display: inline-flex; align-items: center; gap: 0.5rem;
+      color: var(--choc);
+      font-size: 0.95rem;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 0.85rem 1.8rem;
+      border: 1.5px solid rgba(61,28,2,0.15);
+      border-radius: 50px;
+      transition: border-color 0.2s, color 0.2s;
+    }
+    .btn-secondary:hover { border-color: var(--peach); color: var(--peach); }
+    .hero-visual {
+      position: absolute;
+      right: 3vw; top: 50%;
+      transform: translateY(-50%);
+      z-index: 1;
+      animation: floatIn 1.1s 0.3s ease both;
+    }
+    .hero-visual svg { width: clamp(260px, 38vw, 520px); height: auto; }
+    .hero-stats {
+      display: flex; gap: 2.5rem;
+      margin-top: 3rem;
+    }
+    .stat-item {}
+    .stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2rem; font-weight: 900;
+      color: var(--peach);
+    }
+    .stat-label { font-size: 0.8rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; }
+ 
+    /* ---- FLAVORS ---- */
+    .flavors {
+      padding: 6rem 5vw;
+      background: var(--choc);
+      position: relative; overflow: hidden;
+    }
+    .flavors::before {
+      content: '';
+      position: absolute; top: 0; left: 0; right: 0;
+      height: 80px;
+      background: var(--cream);
+      clip-path: ellipse(60% 100% at 50% 0%);
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+    .section-tag {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 0.8rem;
+    }
+    .section-header h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+    }
+    .section-header p {
+      color: rgba(255,255,255,0.55);
+      font-size: 1rem;
+      margin-top: 0.8rem;
+    }
+ 
+    .flavors-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 1.5rem;
+    }
+    .flavor-card {
+      background: rgba(255,255,255,0.06);
+      border: 1px solid rgba(255,255,255,0.09);
+      border-radius: 20px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: transform 0.25s, background 0.25s, box-shadow 0.25s;
+      position: relative; overflow: hidden;
+    }
+    .flavor-card::after {
+      content: '';
+      position: absolute; inset: 0;
+      border-radius: 20px;
+      background: var(--card-glow, transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+    .flavor-card:hover { transform: translateY(-6px); box-shadow: 0 20px 40px rgba(0,0,0,0.35); }
+    .flavor-card:hover::after { opacity: 1; }
+    .flavor-icon { font-size: 3.2rem; margin-bottom: 1rem; display: block; }
+    .flavor-name {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      margin-bottom: 0.4rem;
+    }
+    .flavor-desc { font-size: 0.85rem; color: rgba(255,255,255,0.5); line-height: 1.6; }
+    .flavor-price {
+      margin-top: 1.2rem;
+      font-size: 1rem; font-weight: 500;
+      color: var(--gold);
+    }
+ 
+    /* ---- PROCESS ---- */
+    .process {
+      padding: 6rem 5vw;
+      background: var(--cream);
+    }
+    .process .section-header h2 { color: var(--choc); }
+    .process .section-header p { color: var(--muted); }
+    .process-steps {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 2rem;
+      margin-top: 3rem;
+      position: relative;
+    }
+    .process-step {
+      text-align: center;
+      padding: 2rem 1.5rem;
+      border-radius: 20px;
+      background: #fff;
+      box-shadow: 0 4px 20px rgba(61,28,2,0.06);
+      transition: transform 0.25s, box-shadow 0.25s;
+    }
+    .process-step:hover { transform: translateY(-4px); box-shadow: 0 12px 30px rgba(61,28,2,0.1); }
+    .step-num {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      background: var(--peach);
+      color: #fff;
+      font-family: 'Playfair Display', serif;
+      font-weight: 900;
+      font-size: 1.2rem;
+      display: flex; align-items: center; justify-content: center;
+      margin: 0 auto 1.2rem;
+    }
+    .process-step h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.15rem; font-weight: 700;
+      color: var(--choc);
+      margin-bottom: 0.6rem;
+    }
+    .process-step p { font-size: 0.88rem; color: var(--muted); line-height: 1.65; }
+ 
+    /* ---- TESTIMONY ---- */
+    .testimony {
+      padding: 5rem 5vw;
+      background: linear-gradient(135deg, #FFF0E8 0%, #FFE5F0 100%);
+    }
+    .testimony .section-header h2 { color: var(--choc); }
+    .testimony .section-header p { color: var(--muted); }
+    .reviews {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.5rem;
+      margin-top: 3rem;
+    }
+    .review-card {
+      background: #fff;
+      border-radius: 20px;
+      padding: 1.8rem;
+      box-shadow: 0 4px 16px rgba(255,122,92,0.1);
+      transition: transform 0.2s;
+    }
+    .review-card:hover { transform: translateY(-3px); }
+    .stars { color: var(--gold); font-size: 1rem; margin-bottom: 0.8rem; letter-spacing: 2px; }
+    .review-text {
+      font-size: 0.95rem;
+      color: var(--text);
+      line-height: 1.7;
+      font-style: italic;
+      margin-bottom: 1.2rem;
+    }
+    .reviewer {
+      display: flex; align-items: center; gap: 0.8rem;
+    }
+    .reviewer-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 0.9rem; color: #fff;
+    }
+    .reviewer-name { font-weight: 500; font-size: 0.9rem; color: var(--choc); }
+    .reviewer-loc { font-size: 0.78rem; color: var(--muted); }
+ 
+    /* ---- CTA ---- */
+    .cta-section {
+      padding: 6rem 5vw;
+      background: var(--peach);
+      text-align: center;
+      position: relative; overflow: hidden;
+    }
+    .cta-section::before {
+      content: '🍦';
+      position: absolute; font-size: 18rem; opacity: 0.06;
+      top: -3rem; right: -3rem;
+      line-height: 1;
+    }
+    .cta-section h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(2rem, 4.5vw, 3.5rem);
+      font-weight: 900;
+      color: #fff;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .cta-section p {
+      color: rgba(255,255,255,0.8);
+      font-size: 1.1rem;
+      margin-bottom: 2.5rem;
+    }
+    .cta-form {
+      display: flex; gap: 0.8rem;
+      justify-content: center;
+      flex-wrap: wrap;
+      max-width: 480px;
+      margin: 0 auto;
+    }
+    .cta-form input {
+      flex: 1; min-width: 220px;
+      padding: 0.85rem 1.4rem;
+      border-radius: 50px;
+      border: none;
+      font-size: 0.95rem;
+      font-family: 'DM Sans', sans-serif;
+      outline: none;
+    }
+    .cta-form button {
+      background: var(--choc);
+      color: #fff;
+      border: none;
+      padding: 0.85rem 1.8rem;
+      border-radius: 50px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      cursor: pointer;
+      font-family: 'DM Sans', sans-serif;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+    .cta-form button:hover { opacity: 0.88; transform: scale(1.03); }
+ 
+    /* ---- FOOTER ---- */
+    footer {
+      background: var(--choc);
+      color: rgba(255,255,255,0.6);
+      padding: 3rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+    footer .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.4rem; font-weight: 900;
+      color: var(--peach);
+    }
+    footer .logo span { font-style: italic; color: var(--gold); }
+    footer p { font-size: 0.83rem; }
+    footer nav ul { display: flex; gap: 1.5rem; flex-wrap: wrap; }
+    footer nav ul li { list-style: none; }
+    footer nav ul a { text-decoration: none; color: rgba(255,255,255,0.5); font-size: 0.85rem; transition: color 0.2s; }
+    footer nav ul a:hover { color: var(--peach); }
+ 
+    /* ---- ANIMATIONS ---- */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes floatIn {
+      from { opacity: 0; transform: translateY(-45%) scale(0.92); }
+      to   { opacity: 1; transform: translateY(-50%) scale(1); }
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(-50%) rotate(-2deg); }
+      50%       { transform: translateY(-53%) rotate(2deg); }
+    }
+    .hero-visual svg { animation: float 5s ease-in-out infinite; }
+ 
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible { opacity: 1; transform: none; }
+ 
+    /* ---- RESPONSIVE ---- */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .nav-burger { display: block; }
+      .hero { padding-top: 6rem; flex-direction: column; text-align: center; }
+      .hero-content { max-width: 100%; }
+      .hero p { max-width: 100%; }
+      .hero-btns { justify-content: center; }
+      .hero-stats { justify-content: center; }
+      .hero-visual { display: none; }
+      .hero-bg { background: radial-gradient(ellipse 100% 50% at 50% 80%, #FFE5C2 0%, transparent 70%); }
+      .flavors::before { height: 50px; }
+    }
+ 
+    /* Mobile menu */
+    .mobile-menu {
+      display: none;
+      position: fixed; inset: 0;
+      background: rgba(61,28,2,0.96);
+      z-index: 200;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2rem;
+    }
+    .mobile-menu.open { display: flex; }
+    .mobile-menu a {
+      color: #fff;
+      font-size: 1.5rem;
+      text-decoration: none;
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+    }
+    .mobile-menu a:hover { color: var(--peach); }
+    .mobile-close {
+      position: absolute; top: 1.5rem; right: 5vw;
+      background: none; border: none;
+      color: #fff; font-size: 1.8rem; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+ 
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Glaci<span>ella</span></div>
+  <ul>
+    <li><a href="#saveurs">Saveurs</a></li>
+    <li><a href="#fabrication">Fabrication</a></li>
+    <li><a href="#avis">Avis</a></li>
+    <li><a href="#commander" class="nav-cta">Commander</a></li>
+  </ul>
+  <div class="nav-burger" onclick="toggleMenu()">☰</div>
+</nav>
+ 
+<!-- MOBILE MENU -->
+<div class="mobile-menu" id="mobileMenu">
+  <button class="mobile-close" onclick="toggleMenu()">✕</button>
+  <a href="#saveurs" onclick="toggleMenu()">Saveurs</a>
+  <a href="#fabrication" onclick="toggleMenu()">Fabrication</a>
+  <a href="#avis" onclick="toggleMenu()">Avis</a>
+  <a href="#commander" onclick="toggleMenu()">Commander</a>
+</div>
+ 
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-content">
+    <div class="hero-tag">🍦 Artisanal · Local · Généreux</div>
+    <h1>La crème glacée<br><em>qui fond</em> le cœur</h1>
+    <p>Des saveurs uniques, créées chaque matin avec des ingrédients locaux et beaucoup d'amour. Parce que chaque instant mérite un délice.</p>
+    <div class="hero-btns">
+      <a href="#saveurs" class="btn-primary">Découvrir les saveurs</a>
+      <a href="#fabrication" class="btn-secondary">Notre histoire →</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat-item">
+        <div class="stat-num">40+</div>
+        <div class="stat-label">Saveurs</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">12</div>
+        <div class="stat-label">Ans d'expérience</div>
+      </div>
+      <div class="stat-item">
+        <div class="stat-num">98%</div>
+        <div class="stat-label">Satisfaits</div>
+      </div>
+    </div>
+  </div>
+  <div class="hero-visual">
+    <svg viewBox="0 0 400 500" xmlns="http://www.w3.org/2000/svg">
+      <!-- Cone -->
+      <polygon points="200,480 110,230 290,230" fill="#D4934A" />
+      <line x1="155" y1="240" x2="200" y2="475" stroke="#B87535" stroke-width="1.5" opacity="0.6"/>
+      <line x1="175" y1="238" x2="215" y2="478" stroke="#B87535" stroke-width="1.5" opacity="0.6"/>
+      <line x1="225" y1="238" x2="185" y2="478" stroke="#B87535" stroke-width="1.5" opacity="0.6"/>
+      <line x1="247" y1="242" x2="203" y2="476" stroke="#B87535" stroke-width="1.5" opacity="0.6"/>
+      <!-- Boule 1 (bas - fraise) -->
+      <ellipse cx="200" cy="220" rx="90" ry="85" fill="#FF6B8A"/>
+      <ellipse cx="200" cy="218" rx="90" ry="85" fill="url(#strawGrad)"/>
+      <!-- Boule 2 (milieu - vanille) -->
+      <ellipse cx="200" cy="148" rx="82" ry="78" fill="url(#vanillaGrad)"/>
+      <!-- Boule 3 (haut - menthe) -->
+      <ellipse cx="205" cy="82" rx="72" ry="70" fill="url(#mintGrad)"/>
+      <!-- Cerise -->
+      <circle cx="220" cy="30" r="14" fill="#E8224A"/>
+      <path d="M220 30 Q230 10 205 5" stroke="#3A7D44" stroke-width="3" fill="none" stroke-linecap="round"/>
+      <!-- Reflets -->
+      <ellipse cx="170" cy="165" rx="22" ry="14" fill="rgba(255,255,255,0.28)" transform="rotate(-20,170,165)"/>
+      <ellipse cx="175" cy="95" rx="18" ry="11" fill="rgba(255,255,255,0.28)" transform="rotate(-15,175,95)"/>
+      <ellipse cx="172" cy="205" rx="20" ry="12" fill="rgba(255,255,255,0.25)" transform="rotate(-20,172,205)"/>
+      <!-- Pépites de choco -->
+      <ellipse cx="230" cy="155" rx="5" ry="3" fill="#3D1C02" transform="rotate(30,230,155)"/>
+      <ellipse cx="185" cy="170" rx="5" ry="3" fill="#3D1C02" transform="rotate(-10,185,170)"/>
+      <ellipse cx="215" cy="195" rx="4" ry="2.5" fill="#3D1C02" transform="rotate(15,215,195)"/>
+      <defs>
+        <radialGradient id="strawGrad" cx="40%" cy="35%">
+          <stop offset="0%" stop-color="#FF8FA3"/>
+          <stop offset="100%" stop-color="#E84569"/>
+        </radialGradient>
+        <radialGradient id="vanillaGrad" cx="40%" cy="35%">
+          <stop offset="0%" stop-color="#FFF5D6"/>
+          <stop offset="100%" stop-color="#F5C842"/>
+        </radialGradient>
+        <radialGradient id="mintGrad" cx="40%" cy="35%">
+          <stop offset="0%" stop-color="#A8F0DE"/>
+          <stop offset="100%" stop-color="#00B48D"/>
+        </radialGradient>
+      </defs>
+    </svg>
+  </div>
+</section>
+ 
+<!-- FLAVORS -->
+<section class="flavors" id="saveurs">
+  <div class="section-header reveal">
+    <div class="section-tag">✦ Nos créations</div>
+    <h2>Des saveurs<br>qui font voyager</h2>
+    <p>Chaque recette est un souvenir gourmand à découvrir.</p>
+  </div>
+  <div class="flavors-grid">
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(255,107,138,0.15) 0%, transparent 70%)">
+      <span class="flavor-icon">🍓</span>
+      <div class="flavor-name">Fraise des Bois</div>
+      <div class="flavor-desc">Fraises fraîches cueillies localement, coulis maison et une touche de basilic.</div>
+      <div class="flavor-price">3,50 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(245,166,35,0.18) 0%, transparent 70%)">
+      <span class="flavor-icon">🥭</span>
+      <div class="flavor-name">Mangue Soleil</div>
+      <div class="flavor-desc">Mangue Alphonso, citron vert et gingembre. Un voyage tropical dans chaque cuillère.</div>
+      <div class="flavor-price">3,80 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(0,180,141,0.15) 0%, transparent 70%)">
+      <span class="flavor-icon">🌿</span>
+      <div class="flavor-name">Menthe Cristal</div>
+      <div class="flavor-desc">Menthe fraîche du jardin, chocolat noir 72% en éclats. Fraîcheur intense garantie.</div>
+      <div class="flavor-price">3,50 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(61,28,2,0.3) 0%, transparent 70%)">
+      <span class="flavor-icon">🍫</span>
+      <div class="flavor-name">Chocolat Noir</div>
+      <div class="flavor-desc">Cacao grand cru, fleur de sel de Guérande. Pour les amoureux du vrai chocolat.</div>
+      <div class="flavor-price">4,00 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(123,45,139,0.2) 0%, transparent 70%)">
+      <span class="flavor-icon">🫐</span>
+      <div class="flavor-name">Myrtille Violette</div>
+      <div class="flavor-desc">Myrtilles sauvages des Vosges, miel de lavande, un soupçon de vanille bourbon.</div>
+      <div class="flavor-price">3,80 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(255,248,220,0.2) 0%, transparent 70%)">
+      <span class="flavor-icon">🍯</span>
+      <div class="flavor-name">Caramel Beurre Salé</div>
+      <div class="flavor-desc">Caramel fait maison, beurre demi-sel de Bretagne. La saveur qui revient toujours.</div>
+      <div class="flavor-price">3,50 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(255,200,100,0.15) 0%, transparent 70%)">
+      <span class="flavor-icon">🍋</span>
+      <div class="flavor-name">Citron Sorbet</div>
+      <div class="flavor-desc">Citrons de Sicile, texture légère et acidulée. Rafraîchissant et sans culpabilité.</div>
+      <div class="flavor-price">3,20 € / boule</div>
+    </div>
+    <div class="flavor-card reveal" style="--card-glow: radial-gradient(ellipse at 50% 100%, rgba(255,182,193,0.2) 0%, transparent 70%)">
+      <span class="flavor-icon">🌸</span>
+      <div class="flavor-name">Rose & Litchi</div>
+      <div class="flavor-desc">Eau de rose, litchis frais, pétales cristallisés. Notre création signature de printemps.</div>
+      <div class="flavor-price">4,20 € / boule</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- PROCESS -->
+<section class="process" id="fabrication">
+  <div class="section-header reveal">
+    <div class="section-tag" style="color: var(--peach);">✦ Notre savoir-faire</div>
+    <h2>Fait avec soin,<br>chaque matin</h2>
+    <p>De la sélection des fruits à votre cornet, rien n'est laissé au hasard.</p>
+  </div>
+  <div class="process-steps">
+    <div class="process-step reveal">
+      <div class="step-num">1</div>
+      <h3>Sélection des ingrédients</h3>
+      <p>Chaque matin, nous choisissons les meilleurs fruits auprès de producteurs locaux avec qui nous travaillons depuis des années.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">2</div>
+      <h3>Préparation artisanale</h3>
+      <p>Nos recettes sont préparées à la main, sans additifs ni conservateurs. La texture parfaite s'obtient par le temps et la patience.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">3</div>
+      <h3>Maturation lente</h3>
+      <p>Nos mélanges reposent plusieurs heures avant la turbinage. C'est le secret d'une crème légère et onctueuse.</p>
+    </div>
+    <div class="process-step reveal">
+      <div class="step-num">4</div>
+      <h3>Dégustation & livraison</h3>
+      <p>Dégustez dans notre boutique ou commandez en livraison. La fraîcheur est garantie de notre freezer au vôtre.</p>
+    </div>
+  </div>
+</section>
+ 
+<!-- TESTIMONY -->
+<section class="testimony" id="avis">
+  <div class="section-header reveal">
+    <div class="section-tag" style="color: var(--peach);">✦ Ils ont goûté</div>
+    <h2>Ce que disent nos clients</h2>
+    <p>Des milliers de sourires, une seule adresse.</p>
+  </div>
+  <div class="reviews">
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">« La glace à la rose et litchi m'a complètement conquise. On n'en trouve nulle part ailleurs, c'est un vrai bijou. »</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: #E84545;">SM</div>
+        <div>
+          <div class="reviewer-name">Sophie M.</div>
+          <div class="reviewer-loc">Paris, 11e</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">« Le caramel beurre salé est INCROYABLE. J'en commande chaque semaine pour la famille. Livraison rapide et bien emballée. »</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: #00C9A7;">KD</div>
+        <div>
+          <div class="reviewer-name">Kevin D.</div>
+          <div class="reviewer-loc">Lyon, 3e</div>
+        </div>
+      </div>
+    </div>
+    <div class="review-card reveal">
+      <div class="stars">★★★★★</div>
+      <div class="review-text">« On emmène les enfants tous les dimanches. Le choix est énorme, ils hésitent à chaque fois mais ils repartent toujours heureux ! »</div>
+      <div class="reviewer">
+        <div class="reviewer-avatar" style="background: #7B2D8B;">NB</div>
+        <div>
+          <div class="reviewer-name">Nadia B.</div>
+          <div class="reviewer-loc">Bordeaux</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- CTA -->
+<section class="cta-section" id="commander">
+  <h2>Envie d'une douceur ?</h2>
+  <p>Inscrivez-vous et recevez nos nouvelles saveurs en avant-première + 10% de réduction.</p>
+  <div class="cta-form">
+    <input type="email" placeholder="votre@email.com" />
+    <button type="button">Je m'inscris</button>
+  </div>
+</section>
+ 
+<!-- FOOTER -->
+<footer>
+  <div class="logo">Glaci<span>ella</span></div>
+  <p>© 2025 Glaciella. Tous droits réservés.</p>
+  <nav>
+    <ul>
+      <li><a href="#">Mentions légales</a></li>
+      <li><a href="#">Contact</a></li>
+      <li><a href="#">Instagram</a></li>
+    </ul>
+  </nav>
+</footer>
+ 
+<script>
+  function toggleMenu() {
+    document.getElementById('mobileMenu').classList.toggle('open');
+  }
+ 
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+      }
+    });
+  }, { threshold: 0.12 });
+ 
+  document.querySelectorAll('.reveal').forEach((el, i) => {
+    el.style.transitionDelay = `${(i % 4) * 0.1}s`;
+    observer.observe(el);
+  });
+</script>
+</body>
+</html>
+ 
